@@ -2,10 +2,26 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import "./index.css";
 
-const whatsappUrl = "https://wa.me/212696326416";
+const phoneNumber = "212696326416";
 const emailUrl = "mailto:cours.si.skri@gmail.com";
 const mapsUrl =
   "https://www.google.com/maps?q=Près de Libraire Al Menzah, Sidi Allal Al Bahraoui";
+
+const whatsappMessage =
+  "Bonjour NGS, je souhaite avoir plus d'informations";
+
+function openWhatsApp() {
+  const encodedMessage = encodeURIComponent(whatsappMessage);
+
+  const appUrl = `whatsapp://send?phone=${phoneNumber}&text=${encodedMessage}`;
+  const webUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+
+  window.location.href = appUrl;
+
+  setTimeout(() => {
+    window.location.href = webUrl;
+  }, 800);
+}
 
 export default function App() {
   return (
@@ -37,7 +53,10 @@ function Navbar() {
           </a>
 
           <div className="hidden md:flex items-center gap-9 text-sm font-semibold">
-            <a className="text-[#735c00] border-b-2 border-[#735c00]" href="#programme">
+            <a
+              className="text-[#735c00] border-b-2 border-[#735c00]"
+              href="#programme"
+            >
               Courses
             </a>
 
@@ -68,13 +87,13 @@ function Navbar() {
                   exit={{ opacity: 0, y: -10, scale: 0.96 }}
                   className="absolute right-0 mt-3 w-72 bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden"
                 >
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    className="block px-5 py-4 hover:bg-[#fff7d6] font-semibold"
+                  <button
+                    onClick={openWhatsApp}
+                    className="w-full text-left block px-5 py-4 hover:bg-[#fff7d6] font-semibold"
                   >
                     WhatsApp — 06 96 32 64 16
-                  </a>
+                  </button>
+
                   <a
                     href={emailUrl}
                     className="block px-5 py-4 hover:bg-[#fff7d6] font-semibold border-t"
@@ -265,6 +284,8 @@ function Features() {
 }
 
 function CTA() {
+  const [contactOpen, setContactOpen] = useState(false);
+
   return (
     <section className="py-16 px-6 md:px-16 bg-slate-100">
       <div className="max-w-7xl mx-auto bg-[#001e40] rounded-[2rem] border border-[#fed65b]/30 p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
@@ -275,13 +296,39 @@ function CTA() {
           <p className="text-white/85">Cours • Ateliers • Stages • Compétitions</p>
         </div>
 
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          className="bg-[#fed65b] text-[#241a00] px-8 py-4 rounded-xl font-black hover:bg-[#ffe088] transition"
-        >
-          Contacter maintenant
-        </a>
+        <div className="relative">
+          <button
+            onClick={() => setContactOpen(!contactOpen)}
+            className="bg-[#fed65b] text-[#241a00] px-8 py-4 rounded-xl font-black hover:bg-[#ffe088] transition"
+          >
+            Contactez-nous
+          </button>
+
+          <AnimatePresence>
+            {contactOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: 10, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 10, scale: 0.96 }}
+                className="absolute right-0 bottom-16 w-72 bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden"
+              >
+                <button
+                  onClick={openWhatsApp}
+                  className="w-full text-left block px-5 py-4 hover:bg-[#fff7d6] font-semibold text-[#001e40]"
+                >
+                  WhatsApp — 06 96 32 64 16
+                </button>
+
+                <a
+                  href={emailUrl}
+                  className="block px-5 py-4 hover:bg-[#fff7d6] font-semibold border-t text-[#001e40]"
+                >
+                  Email — cours.si.skri@gmail.com
+                </a>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
     </section>
   );
@@ -300,9 +347,14 @@ function Footer() {
           <a href={mapsUrl} target="_blank" className="block hover:text-[#fed65b]">
             Près de Libraire Al Menzah, Sidi Allal Al Bahraoui
           </a>
-          <a href={whatsappUrl} target="_blank" className="block hover:text-[#fed65b]">
+
+          <button
+            onClick={openWhatsApp}
+            className="block mx-auto md:mx-0 hover:text-[#fed65b]"
+          >
             06 96 32 64 16
-          </a>
+          </button>
+
           <a href={emailUrl} className="block hover:text-[#fed65b]">
             cours.si.skri@gmail.com
           </a>
