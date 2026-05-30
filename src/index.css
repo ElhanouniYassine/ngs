@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+.pattern-bg {
+  background-color: #f8f9fa;
+  background-image: radial-gradient(#001e4020 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.robot-shape {
+  clip-path: polygon(50% 0%, 88% 18%, 100% 55%, 76% 92%, 24% 92%, 0% 55%, 12% 18%);
+  animation: robotSpin 18s linear infinite;
+}
+
+.robot-icon {
+  display: inline-block;
+  animation: robotIconSpin 18s linear infinite reverse;
+}
+
+.robot-orbit {
+  animation: orbitPulse 3s ease-in-out infinite;
+}
+
+@keyframes robotSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes robotIconSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+
+@import "tailwindcss";
+
+body {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.pattern-bg {
+  background-color: #f8f9fa;
+  background-image: radial-gradient(#001e4020 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.robot-grid {
+  background-image:
+    linear-gradient(rgba(254, 214, 91, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(254, 214, 91, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.robot-core {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  background: linear-gradient(145deg, #fed65b, #9d8738);
+  clip-path: polygon(50% 0%, 88% 18%, 100% 55%, 76% 92%, 24% 92%, 0% 55%, 12% 18%);
+  animation: spinRobot 16s linear infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.robot-head {
+  width: 82px;
+  height: 62px;
+  background: #001e40;
+  border: 4px solid white;
+  border-radius: 18px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  animation: counterSpinRobot 16s linear infinite;
+}
+
+.robot-head::before {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 24px;
+  background: white;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.robot-head::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #fed65b;
+  border-radius: 50%;
+  top: -42px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 18px #fed65b;
+}
+
+.robot-head span {
+  width: 11px;
+  height: 11px;
+  background: #fed65b;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #fed65b;
+}
+
+.robot-body {
+  position: absolute;
+  bottom: 31px;
+  width: 70px;
+  display: flex;
+  justify-content: space-between;
+  animation: counterSpinRobot 16s linear infinite;
+}
+
+.robot-body div {
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 4px;
+  opacity: 0.9;
+}
+
+.robot-orbit {
+  animation: pulseOrbit 3s ease-in-out infinite;
+}
+
+.robot-orbit-reverse {
+  animation: pulseOrbitReverse 4s ease-in-out infinite;
+}
+
+@keyframes spinRobot {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes counterSpinRobot {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes pulseOrbit {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseOrbitReverse {
+  0%,
+  100% {
+    transform: scale(1.08);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(0.96);
+    opacity: 0.8;
+  }
+}
